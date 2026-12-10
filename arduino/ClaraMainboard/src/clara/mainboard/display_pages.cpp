@@ -19,10 +19,11 @@ void padLine(LcdLine line) {
   line[kLcdColumns] = '\0';
 }
 
+// Clara Plus batch: 450 g of salt in 15 L of water (Clara Standard: 210 g / 7 L).
 void renderSplash(LcdLine lines[kLcdRows]) {
   appendFlash(lines[0], sizeof(LcdLine), CLARA_F("Clara Begins"));
-  appendFlash(lines[1], sizeof(LcdLine), CLARA_F("Add 210g of salt"));
-  appendFlash(lines[2], sizeof(LcdLine), CLARA_F("& Add 7L of Water"));
+  appendFlash(lines[1], sizeof(LcdLine), CLARA_F("Add 450g of salt"));
+  appendFlash(lines[2], sizeof(LcdLine), CLARA_F("& Add 15L of Water"));
   appendFlash(lines[3], sizeof(LcdLine), CLARA_F("Into The Prod Bottle"));
 }
 

@@ -462,7 +462,7 @@ void test_display_alarms_and_splash() {
 
   m.splash = true;
   renderPage(m, 1, lines);
-  assertPage(lines, "Clara Begins", "Add 210g of salt", "& Add 7L of Water", "Into The Prod Bottle");
+  assertPage(lines, "Clara Begins", "Add 450g of salt", "& Add 15L of Water", "Into The Prod Bottle");
 }
 
 void test_display_lines_never_exceed_20_columns() {
