@@ -42,7 +42,7 @@ c = 1.35, N = 15 mL, S = 80 000 steps, spread over the next ~19 s.
 
 | # | Name | Default | Unit | Meaning |
 |---|---|---|---|---|
-| 0 | `target_frc` | 1.5 | mg/L | chlorine to add to the water |
+| 0 | `target_frc` | 1.5 | mg/L | total chlorine to add to the water (LCD: "Target TC"). The free residual chlorine measured ~30 min later is lower, by the chlorine demand of the water |
 | 1 | `naclo_strength` | 4.5 | g/L | active chlorine in the produced NaClO |
 | 2 | `dose_interval` | 20 | s | dosing control period |
 | 3 | `steps_per_rev` | 6400 | steps | driver microsteps per pump revolution |
@@ -154,7 +154,7 @@ USB console keeps working exactly as before.
 
 ```
 > dosing set target_frc 1.8
-ok - dosing board saved:  0  target_frc = 1.80 mg/L  [0.10 .. 10.00]  chlorine to add to the water
+ok - dosing board saved:  0  target_frc = 1.80 mg/L  [0.10 .. 10.00]  total chlorine to add to the water
 > dosing pumpcal 25
 dosing pump running - collect the output in a measuring cylinder
 dosing pump run finished - measure the volume, then dosing pumpcal done <mL>

@@ -407,7 +407,11 @@ void assertPage(const LcdLine lines[kLcdRows], const char* l0, const char* l1, c
 void test_display_dosing_page() {
   LcdLine lines[kLcdRows];
   renderPage(sampleModel(), 0, lines);
-  assertPage(lines, "Flow: 12.50 L/min", "NaClO.Inj: 3.25 mL", "Comm.Flow: 1.23 m3", "Target FRC: 1.50mg/L");
+  assertPage(lines, "Flow: 12.50 L/min", "NaClO.Inj: 3.25 mL", "Comm.Flow: 1.23 m3", "Target TC: 1.50 mg/L");
+  DisplayModel m = sampleModel();
+  m.targetFrcMgL = 10.0f;  // the maximum still fits 20 columns
+  renderPage(m, 0, lines);
+  TEST_ASSERT_EQUAL_STRING("Target TC: 10.00mg/L", lines[3]);
 }
 
 void test_display_process_page() {
